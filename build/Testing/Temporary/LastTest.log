@@ -1,0 +1,111 @@
+Start testing: May 04 13:34 EDT
+----------------------------------------------------------
+1/1 Testing: UnitTests
+1/1 Test: UnitTests
+Command: "/mnt/c/Users/aryan/Yarn/build/unit_tests/yarn_unit_tests"
+Directory: /mnt/c/Users/aryan/Yarn/build/unit_tests
+"UnitTests" start time: May 04 13:34 EDT
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 3 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from DummyTest
+[ RUN      ] DummyTest.AlwaysPass
+[       OK ] DummyTest.AlwaysPass (0 ms)
+[----------] 1 test from DummyTest (0 ms total)
+
+[----------] 2 tests from LexerTest
+[ RUN      ] LexerTest.TestStringAndCharLiterals
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:57: Failure
+Expected equality of these values:
+  token.value
+    Which is: "Hello\"; char c = 'A';"
+  "Hello"
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:60: Failure
+Expected equality of these values:
+  token.type
+    Which is: 2
+  TOKEN_SEMICOLON
+    Which is: 7
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:61: Failure
+Expected equality of these values:
+  token.value
+    Which is: "Hello"
+  ";"
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:64: Failure
+Expected equality of these values:
+  token.type
+    Which is: 13
+  TOKEN_IDENTIFIER
+    Which is: 2
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:65: Failure
+Expected equality of these values:
+  token.value
+    Which is: "; char c = 'A';"
+  "char"
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:68: Failure
+Expected equality of these values:
+  token.type
+    Which is: 7
+  TOKEN_IDENTIFIER
+    Which is: 2
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:69: Failure
+Expected equality of these values:
+  token.value
+    Which is: ";"
+  "c"
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:72: Failure
+Expected equality of these values:
+  token.type
+    Which is: 2
+  TOKEN_ASSIGN
+    Which is: 8
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:73: Failure
+Expected equality of these values:
+  token.value
+    Which is: "char"
+  "="
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:76: Failure
+Expected equality of these values:
+  token.type
+    Which is: 2
+  TOKEN_CHAR_LITERAL
+    Which is: 14
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:77: Failure
+Expected equality of these values:
+  token.value
+    Which is: "c"
+  "A"
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:80: Failure
+Expected equality of these values:
+  token.type
+    Which is: 8
+  TOKEN_SEMICOLON
+    Which is: 7
+/mnt/c/Users/aryan/Yarn/unit_tests/test_lexer.cc:81: Failure
+Expected equality of these values:
+  token.value
+    Which is: "="
+  ";"
+[  FAILED  ] LexerTest.TestStringAndCharLiterals (0 ms)
+[ RUN      ] LexerTest.TestLexerTypes
+[       OK ] LexerTest.TestLexerTypes (0 ms)
+[----------] 2 tests from LexerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] LexerTest.TestStringAndCharLiterals
+
+ 1 FAILED TEST
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Failed.
+"UnitTests" end time: May 04 13:34 EDT
+"UnitTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 04 13:34 EDT
