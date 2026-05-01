@@ -13,8 +13,9 @@ target_link_libraries(yarn_unit_tests
     yarn_parser
     yarn_ast
     yarn_codegen
+    yarn_ir
     yarn_utils
-    ${LLVM_LIBRARIES}
+    ${LLVM_LIBS}
 )
 
 target_include_directories(yarn_unit_tests PRIVATE

@@ -12,6 +12,14 @@ message(STATUS "Using LLVMConfig.cmake in: ${LLVM_DIR}")
 include_directories(${LLVM_INCLUDE_DIRS})
 add_definitions(${LLVM_DEFINITIONS})
 
+llvm_map_components_to_libnames(LLVM_LIBS
+    core
+    support
+    native          # host-platform codegen + asm printer
+    passes          # new pass manager (optimization pipeline)
+    mc              # machine code emission
+)
+
 add_custom_target(format
     COMMAND clang-format -i
         ${CMAKE_SOURCE_DIR}/core/**/*.cc
@@ -21,6 +29,7 @@ add_custom_target(format
 )
 
 add_subdirectory(core)
+add_subdirectory(runtime)
 
 
 add_executable(yarn_compiler
@@ -32,12 +41,18 @@ target_link_libraries(yarn_compiler
     yarn_parser
     yarn_ast
     yarn_codegen
+    yarn_ir
     yarn_utils
-    ${LLVM_LIBRARIES}
+    ${LLVM_LIBS}
 )
 
 target_include_directories(yarn_compiler PRIVATE
     ${CMAKE_SOURCE_DIR}/core
+)
+
+# Let the compiler find the runtime library at link time.
+target_compile_definitions(yarn_compiler PRIVATE
+    YARN_RUNTIME_LIB="$<TARGET_FILE:yarn_runtime>"
 )
 
 option(ENABLE_TESTS "Enable unit tests" ON)

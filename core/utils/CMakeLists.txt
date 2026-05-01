@@ -6,5 +6,4 @@ add_library(yarn_utils OBJECT
 
 target_include_directories(yarn_utils PUBLIC
     ${CMAKE_SOURCE_DIR}/core
-    ${CMAKE_SOURCE_DIR}/standard_library
 )

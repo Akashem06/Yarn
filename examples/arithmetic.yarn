@@ -1,0 +1,14 @@
+// Basic arithmetic with if/else control flow.
+func<i32> max(a: i32, b: i32) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func<i32> main() {
+    x: i32 = 10;
+    y: i32 = 25;
+    return max(x, y);
+}

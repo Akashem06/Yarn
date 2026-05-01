@@ -213,7 +213,7 @@ TEST_F(LexerTest, TestLexerFunction) {
 
     /* Check for 'return' */
     token = getNextToken();
-    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.type, TOKEN_RETURN);
     EXPECT_EQ(token.value, "return");
 
     /* Check for float literal */
@@ -229,4 +229,135 @@ TEST_F(LexerTest, TestLexerFunction) {
     token = getNextToken();
     EXPECT_EQ(token.type, TOKEN_RBRACE);
     EXPECT_EQ(token.value, "}");
+}
+
+TEST_F(LexerTest, TestKeywords) {
+    setInput("if else while true false bool return");
+
+    Token token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IF);
+    EXPECT_EQ(token.value, "if");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_ELSE);
+    EXPECT_EQ(token.value, "else");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_WHILE);
+    EXPECT_EQ(token.value, "while");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_TRUE);
+    EXPECT_EQ(token.value, "true");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_FALSE);
+    EXPECT_EQ(token.value, "false");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_TYPE);
+    EXPECT_EQ(token.value, "bool");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_RETURN);
+    EXPECT_EQ(token.value, "return");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_EOF);
+}
+
+TEST_F(LexerTest, TestComparisonOperators) {
+    setInput("a == b != c < d <= e > f >= g");
+
+    struct Expect {
+        TokenType type;
+        std::string value;
+    };
+    Expect expected[] = {
+        { TOKEN_IDENTIFIER, "a" }, { TOKEN_EQ,  "==" }, { TOKEN_IDENTIFIER, "b" },
+        { TOKEN_NEQ,        "!=" }, { TOKEN_IDENTIFIER, "c" },
+        { TOKEN_LT,         "<" }, { TOKEN_IDENTIFIER, "d" },
+        { TOKEN_LE,         "<=" }, { TOKEN_IDENTIFIER, "e" },
+        { TOKEN_GT,         ">" }, { TOKEN_IDENTIFIER, "f" },
+        { TOKEN_GE,         ">=" }, { TOKEN_IDENTIFIER, "g" },
+    };
+
+    for (const auto& e : expected) {
+        Token token = getNextToken();
+        EXPECT_EQ(token.type, e.type);
+        EXPECT_EQ(token.value, e.value);
+    }
+
+    Token eof = getNextToken();
+    EXPECT_EQ(eof.type, TOKEN_EOF);
+}
+
+TEST_F(LexerTest, TestLineComments) {
+    setInput("x // a trailing comment\n+ y // another\n// full line\n- z");
+
+    Token token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "x");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_PLUS);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "y");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_MINUS);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "z");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_EOF);
+}
+
+TEST_F(LexerTest, TestLineAndColumnTracking) {
+    setInput("x\n  y");
+
+    Token token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "x");
+    EXPECT_EQ(token.line, 1U);
+    EXPECT_EQ(token.col, 1U);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "y");
+    EXPECT_EQ(token.line, 2U);
+    EXPECT_EQ(token.col, 3U);
+}
+
+TEST_F(LexerTest, TestCommaAndVarDeclSyntax) {
+    setInput("x: i32 = 10, y: f64 = 3.14;");
+
+    Token token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "x");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_COLON);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_TYPE);
+    EXPECT_EQ(token.value, "i32");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_ASSIGN);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_INTEGER_LITERAL);
+    EXPECT_EQ(token.value, "10");
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_COMMA);
+
+    token = getNextToken();
+    EXPECT_EQ(token.type, TOKEN_IDENTIFIER);
+    EXPECT_EQ(token.value, "y");
 }

@@ -27,12 +27,18 @@
 class Lexer {
  private:
   std::string source;
-  unsigned int sourceIndex;
+  u32 sourceIndex;
+  u32 line;
+  u32 col;
 
   Token nextBufferedToken;
   bool hasBufferedToken = false;
 
   std::unordered_map<std::string, TokenType> typeMap;
+  std::unordered_map<std::string, TokenType> keywordMap;
+
+  void advance();
+  void skipWhitespaceAndComments();
 
   std::string readIdentifier();
   std::string readNumber();
